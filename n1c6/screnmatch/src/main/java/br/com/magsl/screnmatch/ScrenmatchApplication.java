@@ -4,6 +4,8 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import br.com.magsl.screnmatch.services.ConsumoAPI;
+
 @SpringBootApplication
 public class ScrenmatchApplication implements CommandLineRunner{
 
@@ -13,9 +15,11 @@ public class ScrenmatchApplication implements CommandLineRunner{
 
 	@Override
 	public void run(String... args) throws Exception {
-		// throw new UnsupportedOperationException("Unimplemented method 'run'");
-		System.out.println("***********************************************");
-		System.out.println("First Spring Project without Web!");
+		
+		ConsumoAPI consumoAPI = new ConsumoAPI();
+
+		String json = consumoAPI.obterDados("https://www.omdbapi.com/?t=supernatural&plot=full&apikey=79502377");
+		System.out.println(json);
 	}
 
 }
